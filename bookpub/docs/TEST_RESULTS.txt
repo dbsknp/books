@@ -1,0 +1,228 @@
+=== PUBLIC
+PASS home 200
+PASS exactly one search box on home (found 1)
+PASS mobile "Menu ☰" text toggle present
+PASS menu names rendered as text
+PASS header/menu bar/footer structure
+PASS header badges
+PASS all 1 images on home load ([])
+PASS catalogue default 12 cards (got 12)
+PASS pager info shows 1–12 of 129
+PASS First/Prev/Next/Last controls
+PASS records-per-page select
+PASS per=50 -> 50 cards
+PASS per page remembered in session (page 2 shows 51–100)
+PASS last page has remaining 9 records
+PASS out-of-range page clamps to last
+PASS search + paging keeps filter in links
+PASS filter+sort page ok
+PASS book page has name="citation_title"
+PASS book page has name="citation_author"
+PASS book page has name="citation_publication_date"
+PASS book page has name="citation_isbn"
+PASS book page has name="citation_pdf_url"
+PASS book page has name="DC.Title"
+PASS book page has name="DC.Creator"
+PASS book page has name="DC.Identifier"
+PASS book page has rel="schema.DC"
+PASS book page has application/ld+json
+PASS book page has rel="canonical"
+PASS book page has property="og:title"
+PASS edited book shows editors only
+FAILS: 0
+=== OAI
+PASS Identify has repositoryName
+PASS Identify/baseURL
+PASS Identify/protocolVersion
+PASS Identify/adminEmail
+PASS Identify/earliestDatestamp
+PASS Identify/deletedRecord
+PASS Identify/granularity
+PASS protocolVersion 2.0
+PASS baseURL ends /oai: http://127.0.0.1:8087/oai
+PASS ListMetadataFormats oai_dc
+PASS ListSets: ['cat-1', 'cat-2', 'cat-3', 'type-1']
+PASS ListIdentifiers first page 100 (got 100)
+PASS resumptionToken present, size=129
+PASS resumption walks all 129 records in 2 pages (seen 129)
+PASS ListRecords by set returns 11 record(s)
+PASS record has dc:title + dc:creator
+PASS GetRecord oai:127.0.0.1:book/4
+PASS GetRecord unknown id -> idDoesNotExist
+PASS badVerb
+PASS missing metadataPrefix -> badArgument
+PASS cannotDisseminateFormat
+PASS from in future -> noRecordsMatch
+PASS from/until range returns records
+PASS badResumptionToken
+PASS illegal argument -> badArgument
+PASS POST works
+PASS unpublished book 5 not exposed
+FAILS: 0
+=== ADMIN+CHAPTERS+DOI+SETTINGS
+PASS admin /admin -> 200
+PASS admin /admin/books -> 200
+PASS admin /admin/books?per=10&page=3&sort=title -> 200
+PASS admin /admin/books?status=published&q=Bulk -> 200
+PASS admin /admin/taxonomy -> 200
+PASS admin /admin/taxonomy?per_s=10 -> 200
+PASS admin /admin/doi -> 200
+PASS admin /admin/seo -> 200
+PASS admin /admin/payments -> 200
+PASS admin /admin/pages -> 200
+PASS admin /admin/banners -> 200
+PASS admin /admin/menus -> 200
+PASS admin /admin/journals -> 200
+PASS admin /admin/messages -> 200
+PASS admin /admin/email -> 200
+PASS admin /admin/settings -> 200
+PASS admin /admin/backup -> 200
+PASS admin /admin/check -> 200
+PASS admin /admin/tools -> 200
+PASS admin /admin/books/email-submission -> 200
+PASS admin /admin/books/edit/new -> 200
+PASS admin /admin/books/edit/1 -> 200
+PASS admin /admin/books/chapters/4 -> 200
+PASS admin /admin/crossref?ids=4 -> 200
+PASS admin books paginated 10 of 130
+PASS admin sidebar with groups
+PASS chapter saved (302)
+PASS chapter linked from book page
+PASS chapter landing page + scholar/DC tags (slug 1)
+PASS script stripped from chapter abstract
+PASS crossref uses electronic/online media types
+PASS crossref edited_book with chapter
+PASS OAI exposes chapter records
+PASS settings saved
+PASS custom header/menu/footer colours applied
+PASS extra badge + sanitised footer html
+PASS favicon + logo in header
+PASS logo/favicon media URLs load (2, bad=[])
+FAILS: 0
+=== READER+PAYMENTS
+PASS reader registered/logged in
+PASS reader page loads for open book
+PASS open book -> full access
+PASS PDF streamed with valid token (3545 bytes)
+PASS Range request -> 206 partial
+PASS /pdf without token forbidden
+PASS direct browser navigation to PDF blocked
+PASS last-read page saved and restored (7)
+PASS bookmark added
+PASS bookmark toggled off
+PASS paid book: preview level with buy option
+PASS preview PDF holds only the 3 free pages of 12 (locked pages never sent)
+PASS book page shows Buy button
+PASS manual payment request recorded
+PASS pending payment visible in admin
+PASS after approval the full book is unlocked
+PASS protected book requires login
+PASS protected reader: watermark = reader email
+PASS protected reader shows screenshot-limits notice
+PASS account page ok
+FAILS: 0
+=== MISC (page size, host independence)
+PASS admin default page size (public) = 20 applies
+PASS admin default page size (admin) = 30 applies
+PASS page-size select lists 10/20/30/50/100
+PASS still a single search box (hero search removed)
+PASS hero text editable
+PASS canonical follows request host + HTTPS proxy header: https://example.org/book/1
+PASS sitemap URLs follow the visited host (no stored domain)
+PASS OAI baseURL follows host
+PASS OAI identifiers adapt to the new domain
+PASS numeric slugs shown
+FAILS: 0
+=== BACKUP -> RESTORE INTO SUB-FOLDER INSTALL
+PASS full backup downloads as ZIP (216 KB)
+PASS ZIP has database.sql + manifest.json
+PASS ZIP holds covers and PDFs (19 entries)
+PASS ZIP excludes config.php and .htaccess
+PASS SQL has header and END marker
+PASS no domain or server path stored in backup
+PASS database-only .sql export works
+PASS damaged ZIP rejected cleanly
+PASS truncated .sql rejected (data untouched)
+PASS stacked/foreign SQL rejected
+PASS restore without confirmation refused
+   (destination books before restore: [] )
+PASS restore reports success: Database restored (14 statements, 354 records). 17 files restored. Please log in again.
+PASS session ended after restore -> login page
+PASS original admin account works after restore
+PASS 129 published books restored
+PASS links use the new sub-folder base /lib
+PASS settings (colours) restored
+PASS restored cover images display in the new location [(200, 'image/jpeg', 9513)]
+PASS restored logo displays
+PASS edited book + chapter + editors restored (IDs/relations kept)
+PASS chapter landing page URL unchanged
+PASS PDF not directly accessible without reader token (expected 403)
+   new book location /lib/admin/books/edit/131
+PASS new book ID continues sequence (131)
+PASS .sql-only restore works (files untouched)
+FAILS: 0
+=== SELF-REPAIR OF A HALF-UPGRADED DATABASE (journals 500 error)
+PASS journal save on a half-upgraded database: no 500, structure repaired
+PASS journal saves after the repair
+PASS other modules: friendly error page + automatic repair (admin sees details)
+PASS banner saves after the repair
+PASS public site unaffected
+PASS Site repair shows repair button and error log
+FAILS: 0
+=== PUBLICATION CHARGE PAYMENTS (Razorpay / PayPal / UPI, combined + separate pages, shortcodes, delete, CSV)
+PASS charge settings saved
+PASS [pay] shortcode becomes a button on the Publication Charges page (combined mode)
+PASS [pay method="paypal" label=…] works
+PASS [pay_url] prints the address; no raw shortcodes left
+PASS combined page lists all three methods + intro text
+PASS validation: bad email rejected
+PASS validation: minimum amount enforced
+PASS Razorpay: order created via API, checkout page shown
+PASS Razorpay: pending record stored with amount
+PASS Razorpay: forged signature rejected, stays pending
+PASS Razorpay: valid signature -> paid + receipt page
+PASS payer receipt email logged
+PASS PayPal: order created, redirected to approval
+PASS PayPal: capture verified -> paid receipt (amount 2,500.50)
+PASS PayPal: wrong captured amount refused, not marked paid
+PASS UPI: QR, UPI ID and app link shown
+PASS UPI: UTR + screenshot saved, receipt shows waiting
+PASS UPI: duplicate UTR refused
+PASS admin table shows payer details, UTR and screenshot link
+PASS admin confirms UPI payment
+PASS UPI screenshot visible to admin only
+PASS screenshot not visible to visitors
+PASS separate mode: [pay] gives one button per method with its own page
+PASS separate mode: /pay-online lists the method pages
+PASS separate mode: /pay-online/upi is its own page with fixed method
+PASS buttons auto-added to the chosen page (about)
+PASS fixed amount shown, not editable
+PASS fixed amount enforced server-side
+PASS admin can delete a payment record
+PASS bulk delete of ticked records
+PASS CSV export
+PASS filters + pagination page renders
+PASS disabled: pages 404 and shortcodes render nothing
+FAILS: 0
+=== EMPTY CATALOGUE OPTIONS + BOOK PAYMENT DELETE
+PASS default: empty categories and book types hidden on home
+PASS default: empty subject/category filters hidden
+PASS option: show empty categories (home, shows “0 books”)
+PASS empty categories also appear in footer/menu
+PASS category filter shown
+PASS option: show empty book types
+PASS option: show empty subjects in the catalogue filter
+PASS switching the options off hides them again
+PASS options present in Branding & settings
+PASS OAI sets stay limited to categories that have records
+PASS 4 book payment records (paid/failed/pending/refunded) created
+PASS every record has a Delete button (found 4)
+PASS all book payment records (incl. paid) deleted
+FAILS: 0
+=== ADMIN SIDEBAR (real Firefox): collapsible groups
+PASS 7 groups with triangle toggles (▾ open / ▸ closed)
+PASS click hides the group's links, click again shows them
+PASS closed/open state remembered after reload (localStorage)
+PASS Collapse all / Expand all
+PASS the group of the current page always stays open (active link visible)
+PASS all 19 admin pages render the new sidebar, PHP error log empty
